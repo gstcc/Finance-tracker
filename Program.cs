@@ -1,3 +1,7 @@
+using Microsoft.EntityFrameworkCore;
+using Finance_tracker;
+using Finance_tracker.Models;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -17,6 +21,11 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.MapGet("/", () => "Api is running");
+
+app.MapGet("/api/transaction/ingest", () =>
+{
+    return "Api that will handle uploading of data";
+});
 
 app.Run();
 
